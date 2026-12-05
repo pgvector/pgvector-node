@@ -1,7 +1,6 @@
 import pg from 'pg';
 import pgvector from 'pgvector/pg';
 import { from as copyFrom } from 'pg-copy-streams';
-import { stdout } from 'process';
 
 // generate random data
 const rows = 100000;
