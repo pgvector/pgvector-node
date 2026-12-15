@@ -18,12 +18,32 @@ test('fromSqlZeroElements', () => {
   assert.deepEqual(vec.values, []);
 });
 
+test('fromSqlEmptyString', () => {
+  assert.throws(() => new SparseVector(''), {message: 'malformed sparsevec literal'});
+});
+
+test('fromSqlOpenBrace', () => {
+  assert.throws(() => new SparseVector('[}/3'), {message: 'malformed sparsevec literal'});
+});
+
+test('fromSqlCloseBrace', () => {
+  assert.throws(() => new SparseVector('{]/3'), {message: 'malformed sparsevec literal'});
+});
+
 test('fromSqlLowIndex', () => {
   assert.throws(() => new SparseVector('{0:0}/3'), {message: 'index out of bounds'});
 });
 
 test('fromSqlHighIndex', () => {
   assert.throws(() => new SparseVector('{4:0}/3'), {message: 'index out of bounds'});
+});
+
+test('fromSqlDuplicateIndex', () => {
+  assert.throws(() => new SparseVector('{1:0,1:0}/3'), {message: 'duplicate index'});
+});
+
+test('fromSqlZeroValue', () => {
+  assert.throws(() => new SparseVector('{1:0}/3'), {message: 'zero value'});
 });
 
 test('fromSqlNegativeDimensions', () => {
