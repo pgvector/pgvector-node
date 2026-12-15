@@ -10,12 +10,24 @@ test('fromSql', () => {
   assert.deepEqual(vec.values, [1, 2, 3]);
 });
 
-test('fromSqlZero', () => {
+test('fromSqlZeroElements', () => {
   const vec = new SparseVector('{}/3');
   assert.deepEqual(vec.toArray(), [0, 0, 0]);
   assert.equal(vec.dimensions, 3);
   assert.deepEqual(vec.indices, []);
   assert.deepEqual(vec.values, []);
+});
+
+test('fromSqlLowIndex', () => {
+  assert.throws(() => new SparseVector('{0:0}/3'), {message: 'index out of bounds'});
+});
+
+test('fromSqlHighIndex', () => {
+  assert.throws(() => new SparseVector('{4:0}/3'), {message: 'index out of bounds'});
+});
+
+test('fromSqlNegativeDimensions', () => {
+  assert.throws(() => new SparseVector('{}/-1'), {message: 'negative dimensions'});
 });
 
 test('fromDense', () => {
@@ -46,11 +58,11 @@ test('fromMapObject', () => {
   assert.deepEqual(vec.values, [1, 2, 3]);
 });
 
-test('fromMapNegativeIndex', () => {
+test('fromMapLowIndex', () => {
   assert.throws(() => new SparseVector({'-1': 0}, 3), {message: 'index out of bounds'});
 });
 
-test('fromMapHigherIndex', () => {
+test('fromMapHighIndex', () => {
   assert.throws(() => new SparseVector({3: 1}, 3), {message: 'index out of bounds'});
 });
 
