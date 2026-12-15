@@ -47,7 +47,7 @@ test('fromMapObject', () => {
 });
 
 test('fromMapNegativeIndex', () => {
-  assert.throws(() => new SparseVector({'-1': 1}, 3), {message: 'index out of bounds'});
+  assert.throws(() => new SparseVector({'-1': 0}, 3), {message: 'index out of bounds'});
 });
 
 test('fromMapHigherIndex', () => {
