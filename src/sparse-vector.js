@@ -148,10 +148,7 @@ export class SparseVector {
     }
   }
 
-  /**
-   * @param {boolean} all
-   */
-  #validate(all) {
+  #validate() {
     if (this.dimensions < 0) {
       throw new Error('negative dimensions');
     }
