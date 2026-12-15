@@ -111,7 +111,7 @@ export class SparseVector {
 
     let entries = [...(map instanceof Map ? map.entries() : Object.entries(map)).map(v => [Number(v[0]), Number(v[1])])];
     entries.sort((a, b) => a[0] - b[0]);
-    let prevIndex = -1;
+    let prevIndex = null;
     for (const [i, v] of entries) {
       if (i == prevIndex) {
         throw new Error('duplicate index');
