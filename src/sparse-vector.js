@@ -1,5 +1,17 @@
 import { format } from 'node:util';
 
+/**
+ * @param {string} value
+ * @returns {number}
+ */
+function parseIntStrict(value) {
+  const num = parseInt(value, 10);
+  if (!Number.isSafeInteger(num)) {
+    throw new Error('invalid integer');
+  }
+  return num;
+}
+
 export class SparseVector {
   /** @type {number} */
   dimensions = 0;
@@ -73,7 +85,7 @@ export class SparseVector {
       throw new Error('malformed sparsevec literal');
     }
 
-    this.dimensions = parseInt(parts[1], 10);
+    this.dimensions = parseIntStrict(parts[1]);
 
     if (parts[0].length > 2) {
       const elements = parts[0].slice(1, -1).split(',');
@@ -82,11 +94,7 @@ export class SparseVector {
         if (ep.length != 2) {
           throw new Error('malformed sparsevec literal');
         }
-        const index = parseInt(ep[0], 10);
-        if (!Number.isSafeInteger(index)) {
-          throw new Error('malformed sparsevec literal');
-        }
-        this.indices.push(index - 1);
+        this.indices.push(parseIntStrict(ep[0]) - 1);
         this.values.push(parseFloat(ep[1]));
       }
     }
