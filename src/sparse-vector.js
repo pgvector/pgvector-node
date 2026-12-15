@@ -69,7 +69,7 @@ export class SparseVector {
    */
   #fromSql(value) {
     const parts = value.split('/', 2);
-    if (parts.length != 2 || parts[0][0] != '{' || parts[0][parts[0].length - 1] != '}') {
+    if (parts.length != 2 || !parts[0].startsWith('{') || !parts[0].endsWith('}')) {
       throw new Error('malformed sparsevec literal');
     }
 
