@@ -11,7 +11,10 @@ export function vectorFromSql(value) {
   }
   if (!value.startsWith('[') || !value.endsWith(']')) {
     // TODO update for halfvec
-    throw new Error('invalid vector literal');
+    throw new Error('malformed vector literal');
+  }
+  if (value.length == 2) {
+    return [];
   }
   return value.substring(1, value.length - 1).split(',').map((v) => parseFloat(v));
 }

@@ -10,6 +10,14 @@ test('fromSql', () => {
   assert.throws(() => pgvector.fromSql(''), {message: 'invalid text representation'});
 });
 
+test('fromSqlZeroDimensions', () => {
+  assert.deepEqual(pgvector.fromSql('[]'), []);
+});
+
+test('fromSqlCloseBrace', () => {
+  assert.throws(() => pgvector.fromSql('[}'), {message: 'malformed vector literal'});
+});
+
 test('toSql', () => {
   assert.equal(pgvector.toSql([1, 2, 3]), '[1,2,3]');
   assert.equal(pgvector.toSql(new SparseVector([1, 2, 3])), '{1:1,2:2,3:3}/3');
