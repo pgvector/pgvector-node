@@ -109,14 +109,12 @@ export class SparseVector {
   #fromMap(map, dimensions) {
     this.dimensions = Number(dimensions);
 
-    const entries = map instanceof Map ? map.entries().toArray() : Object.entries(map);
-    // @ts-ignore
+    let entries = [...(map instanceof Map ? map.entries() : Object.entries(map)).map(v => [Number(v[0]), Number(v[1])])];
     entries.sort((a, b) => a[0] - b[0]);
     for (const [i, v] of entries) {
-      const f = Number(v);
-      if (f != 0) {
-        this.indices.push(Number(i));
-        this.values.push(f);
+      if (v != 0) {
+        this.indices.push(i);
+        this.values.push(v);
       }
     }
 
