@@ -14,6 +14,10 @@ test('fromSqlZeroDimensions', () => {
   assert.deepEqual(pgvector.fromSql('[]'), []);
 });
 
+test('fromSqlNonNumber', () => {
+  assert.deepEqual(pgvector.fromSql('[a]'), [NaN]);
+});
+
 test('fromSqlCloseBrace', () => {
   assert.throws(() => pgvector.fromSql('[}'), {message: 'malformed vector literal'});
 });
