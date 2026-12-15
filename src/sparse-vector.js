@@ -68,8 +68,10 @@ export class SparseVector {
    * @param {string} value
    */
   #fromSql(value) {
-    // TODO check brackets in 0.4.0
     const parts = value.split('/', 2);
+    if (parts.length != 2 || parts[0][0] != '{' || parts[0][parts[0].length - 1] != '}') {
+      throw new Error('malformed sparsevec literal');
+    }
 
     this.dimensions = parseInt(parts[1]);
 
@@ -82,8 +84,7 @@ export class SparseVector {
       }
     }
 
-    // TODO uncomment in 0.4.0
-    // this.#validate();
+    this.#validate();
   }
 
   /**
@@ -108,7 +109,8 @@ export class SparseVector {
   #fromMap(map, dimensions) {
     this.dimensions = Number(dimensions);
 
-    const entries = map instanceof Map ? map.entries() : Object.entries(map);
+    const entries = map instanceof Map ? map.entries().toArray() : Object.entries(map);
+    entries.sort((a, b) => a[0] - b[0]);
     for (const [i, v] of entries) {
       const f = Number(v);
       if (f != 0) {
@@ -117,17 +119,30 @@ export class SparseVector {
       }
     }
 
-    // TODO uncomment in 0.4.0
-    // this.#validate();
+    this.#validate();
   }
 
   #validate() {
     if (this.dimensions < 0) {
-      throw new Error('sparsevec cannot have negative dimensions');
+      throw new Error('negative dimensions');
     }
 
     if (this.indices.some(i => i < 0 || i >= this.dimensions)) {
-      throw new Error('sparsevec index out of bounds');
+      throw new Error('index out of bounds');
+    }
+
+    for (let i = 0; i < this.indices.length - 1; i++) {
+      if (this.indices[i] >= this.indices[i + 1]) {
+        if (this.indices[i] == this.indices[i + 1]) {
+          throw new Error('duplicate index');
+        } else {
+          throw new Error('index out of order');
+        }
+      }
+    }
+
+    if (this.values.includes(0)) {
+      throw new Error('zero value');
     }
   }
 }

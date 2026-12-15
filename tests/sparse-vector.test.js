@@ -34,8 +34,8 @@ test('fromMap', () => {
   map.set(3, 0);
   const vec = new SparseVector(map, 6);
   assert.equal(vec.dimensions, 6);
-  assert.deepEqual(vec.indices, [2, 4, 0]);
-  assert.deepEqual(vec.values, [2, 3, 1]);
+  assert.deepEqual(vec.indices, [0, 2, 4]);
+  assert.deepEqual(vec.values, [1, 2, 3]);
 });
 
 test('fromMapObject', () => {

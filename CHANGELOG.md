@@ -1,3 +1,7 @@
+## 0.4.0 (unreleased)
+
+- Improved validation for `SparseVector`
+
 ## 0.3.1 (2026-11-04)
 
 - Added `postgres` module
