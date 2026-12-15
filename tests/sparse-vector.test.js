@@ -30,6 +30,19 @@ test('fromSqlCloseBrace', () => {
   assert.throws(() => new SparseVector('{]/3'), {message: 'malformed sparsevec literal'});
 });
 
+test('fromSqlNoSeparator', () => {
+  assert.throws(() => new SparseVector('{1}/3'), {message: 'malformed sparsevec literal'});
+});
+
+test('fromSqlNoIndex', () => {
+  assert.throws(() => new SparseVector('{1}/3'), {message: 'malformed sparsevec literal'});
+});
+
+// TODO improve
+test('fromSqlNoValue', () => {
+  assert.deepEqual(new SparseVector('{1:}/3').toArray(), [NaN, 0, 0]);
+});
+
 test('fromSqlLowIndex', () => {
   assert.throws(() => new SparseVector('{0:0}/3'), {message: 'index out of bounds'});
 });

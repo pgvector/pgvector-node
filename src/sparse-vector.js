@@ -73,13 +73,20 @@ export class SparseVector {
       throw new Error('malformed sparsevec literal');
     }
 
-    this.dimensions = parseInt(parts[1]);
+    this.dimensions = parseInt(parts[1], 10);
 
     if (parts[0].length > 2) {
       const elements = parts[0].slice(1, -1).split(',');
       for (const element of elements) {
         const ep = element.split(':', 2);
-        this.indices.push(parseInt(ep[0]) - 1);
+        if (ep.length != 2) {
+          throw new Error('malformed sparsevec literal');
+        }
+        const index = parseInt(ep[0], 10);
+        if (!Number.isSafeInteger(index)) {
+          throw new Error('malformed sparsevec literal');
+        }
+        this.indices.push(index - 1);
         this.values.push(parseFloat(ep[1]));
       }
     }
