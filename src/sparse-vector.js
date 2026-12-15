@@ -84,7 +84,7 @@ export class SparseVector {
       }
     }
 
-    this.#validate();
+    this.#validate(true);
   }
 
   /**
@@ -111,17 +111,27 @@ export class SparseVector {
 
     let entries = [...(map instanceof Map ? map.entries() : Object.entries(map)).map(v => [Number(v[0]), Number(v[1])])];
     entries.sort((a, b) => a[0] - b[0]);
+    let prevIndex = -1;
     for (const [i, v] of entries) {
+      if (i == prevIndex) {
+        throw new Error('duplicate index');
+      }
+
       if (v != 0) {
         this.indices.push(i);
         this.values.push(v);
       }
+
+      prevIndex = i;
     }
 
-    this.#validate();
+    this.#validate(false);
   }
 
-  #validate() {
+  /**
+   * @param {boolean} all
+   */
+  #validate(all) {
     if (this.dimensions < 0) {
       throw new Error('negative dimensions');
     }
@@ -130,18 +140,20 @@ export class SparseVector {
       throw new Error('index out of bounds');
     }
 
-    for (let i = 0; i < this.indices.length - 1; i++) {
-      if (this.indices[i] >= this.indices[i + 1]) {
-        if (this.indices[i] == this.indices[i + 1]) {
-          throw new Error('duplicate index');
-        } else {
-          throw new Error('index out of order');
+    if (all) {
+      for (let i = 0; i < this.indices.length - 1; i++) {
+        if (this.indices[i] >= this.indices[i + 1]) {
+          if (this.indices[i] == this.indices[i + 1]) {
+            throw new Error('duplicate index');
+          } else {
+            throw new Error('index out of order');
+          }
         }
       }
-    }
 
-    if (this.values.includes(0)) {
-      throw new Error('zero value');
+      if (this.values.includes(0)) {
+        throw new Error('zero value');
+      }
     }
   }
 }
