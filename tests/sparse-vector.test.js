@@ -39,15 +39,20 @@ test('fromSqlNoIndex', () => {
   assert.throws(() => new SparseVector('{:1}/3'), {message: 'invalid integer'});
 });
 
-// TODO improve
 test('fromSqlNoValue', () => {
-  assert.deepEqual(new SparseVector('{1:}/3').toArray(), [NaN, 0, 0]);
+  assert.throws(() => new SparseVector('{1:}/3'), {message: 'invalid float'});
 });
 
 test('fromSqlNonNumberIndex', () => {
   assert.throws(() => new SparseVector('{a:1}/3'), {message: 'invalid integer'});
-  // parseInt ignores trailing characters
+  // parseInt not super strict
   assert.deepEqual(new SparseVector([1, 0, 0]), new SparseVector('{1a:1}/3'));
+});
+
+test('fromSqlNonNumberValue', () => {
+  assert.throws(() => new SparseVector('{1:a}/3'), {message: 'invalid float'});
+  // parseFloat not super strict
+  assert.deepEqual(new SparseVector([1, 0, 0]), new SparseVector('{1:1a}/3'));
 });
 
 test('fromSqlLowIndex', () => {

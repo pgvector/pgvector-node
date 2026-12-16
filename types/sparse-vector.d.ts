@@ -1,3 +1,4 @@
+export declare function parseFloatStrict(value: string): number;
 export declare class SparseVector {
     #private;
     dimensions: number;

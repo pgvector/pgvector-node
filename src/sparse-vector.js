@@ -12,6 +12,18 @@ function parseIntStrict(value) {
   return num;
 }
 
+/**
+ * @param {string} value
+ * @returns {number}
+ */
+export function parseFloatStrict(value) {
+  const num = parseFloat(value);
+  if (Number.isNaN(num)) {
+    throw new Error('invalid float');
+  }
+  return num;
+}
+
 export class SparseVector {
   /** @type {number} */
   dimensions = 0;
@@ -95,7 +107,7 @@ export class SparseVector {
           throw new Error('malformed sparsevec literal');
         }
         this.indices.push(parseIntStrict(ep[0]) - 1);
-        this.values.push(parseFloat(ep[1]));
+        this.values.push(parseFloatStrict(ep[1]));
       }
     }
 

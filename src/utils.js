@@ -1,5 +1,5 @@
 import { format } from 'node:util';
-import { SparseVector } from './sparse-vector.js';
+import { parseFloatStrict, SparseVector } from './sparse-vector.js';
 
 /**
  * @param {?string} value
@@ -16,7 +16,7 @@ export function vectorFromSql(value) {
   if (value.length == 2) {
     return [];
   }
-  return value.substring(1, value.length - 1).split(',').map((v) => parseFloat(v));
+  return value.substring(1, value.length - 1).split(',').map((v) => parseFloatStrict(v));
 }
 
 /**

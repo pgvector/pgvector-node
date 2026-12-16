@@ -15,7 +15,9 @@ test('fromSqlZeroDimensions', () => {
 });
 
 test('fromSqlNonNumber', () => {
-  assert.deepEqual(pgvector.fromSql('[a]'), [NaN]);
+  assert.throws(() => pgvector.fromSql('[a]'), {message: 'invalid float'});
+  // parseFloat not super strict
+  assert.deepEqual(pgvector.fromSql('[1a]'), [1]);
 });
 
 test('fromSqlCloseBrace', () => {
