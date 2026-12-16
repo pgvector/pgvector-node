@@ -34,7 +34,6 @@ test('fromSqlNoSeparator', () => {
   assert.throws(() => new SparseVector('{1}/3'), {message: 'malformed sparsevec literal'});
 });
 
-// TODO improve
 test('fromSqlNoIndex', () => {
   assert.throws(() => new SparseVector('{:1}/3'), {message: 'invalid integer'});
 });
