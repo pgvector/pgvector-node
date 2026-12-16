@@ -76,6 +76,8 @@ test('fromSqlNegativeDimensions', () => {
 
 test('fromSqlNonNumberDimensions', () => {
   assert.throws(() => new SparseVector('{}/a'), {message: 'invalid integer'});
+  // parseInt not super strict
+  assert.deepEqual(new SparseVector([0]), new SparseVector('{}/1a'));
 });
 
 test('fromDense', () => {
