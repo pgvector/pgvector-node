@@ -66,6 +66,10 @@ test('fromSqlDuplicateIndex', () => {
   assert.throws(() => new SparseVector('{1:0,1:0}/3'), {message: 'duplicate index'});
 });
 
+test('fromSqlOutOfOrderIndex', () => {
+  assert.throws(() => new SparseVector('{2:1,1:1}/3'), {message: 'index out of order'});
+});
+
 test('fromSqlZeroValue', () => {
   assert.throws(() => new SparseVector('{1:0}/3'), {message: 'zero value'});
 });
