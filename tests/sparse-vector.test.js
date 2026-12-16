@@ -23,11 +23,11 @@ test('fromSqlEmptyString', () => {
 });
 
 test('fromSqlOpenBrace', () => {
-  assert.throws(() => new SparseVector('[}/3'), {message: 'malformed sparsevec literal'});
+  assert.throws(() => new SparseVector('[1:1}/3'), {message: 'malformed sparsevec literal'});
 });
 
 test('fromSqlCloseBrace', () => {
-  assert.throws(() => new SparseVector('{]/3'), {message: 'malformed sparsevec literal'});
+  assert.throws(() => new SparseVector('{1:1]/3'), {message: 'malformed sparsevec literal'});
 });
 
 test('fromSqlNoSeparator', () => {

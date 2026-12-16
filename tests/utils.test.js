@@ -21,7 +21,7 @@ test('fromSqlNonNumber', () => {
 });
 
 test('fromSqlCloseBrace', () => {
-  assert.throws(() => pgvector.fromSql('[}'), {message: 'malformed vector literal'});
+  assert.throws(() => pgvector.fromSql('[1}'), {message: 'malformed vector literal'});
 });
 
 test('toSql', () => {
