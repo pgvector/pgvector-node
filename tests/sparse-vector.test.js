@@ -120,8 +120,16 @@ test('fromMapHighIndex', () => {
   assert.throws(() => new SparseVector({3: 1}, 3), {message: 'index out of bounds'});
 });
 
+test('fromMapNonIntegerIndex', () => {
+  assert.throws(() => new SparseVector({1.5: 1}, 3), {message: 'invalid integer'});
+});
+
 test('fromMapNegativeDimensions', () => {
   assert.throws(() => new SparseVector({}, -1), {message: 'negative dimensions'});
+});
+
+test('fromMapNonIntegerDimensions', () => {
+  assert.throws(() => new SparseVector({}, 1.5), {message: 'invalid integer'});
 });
 
 test('toPostgres', () => {

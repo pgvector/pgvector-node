@@ -1,6 +1,18 @@
 import { format } from 'node:util';
 
 /**
+ * @param {unknown} value
+ * @returns {number}
+ */
+function intStrict(value) {
+  const num = Number(value);
+  if (!Number.isSafeInteger(num)) {
+    throw new Error('invalid integer');
+  }
+  return num;
+}
+
+/**
  * @param {string} value
  * @returns {number}
  */
@@ -134,12 +146,12 @@ export class SparseVector {
    * @param {number} dimensions
    */
   #fromMap(map, dimensions) {
-    this.dimensions = Number(dimensions);
+    this.dimensions = intStrict(dimensions);
     if (this.dimensions < 0) {
       throw new Error('negative dimensions');
     }
 
-    let entries = [...(map instanceof Map ? map.entries() : Object.entries(map)).map(v => [Number(v[0]), Number(v[1])])];
+    let entries = [...(map instanceof Map ? map.entries() : Object.entries(map)).map(v => [intStrict(v[0]), Number(v[1])])];
     entries.sort((a, b) => a[0] - b[0]);
     let prevIndex = null;
     for (const [i, v] of entries) {
