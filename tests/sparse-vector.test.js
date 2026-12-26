@@ -120,6 +120,17 @@ test('fromMapHighIndex', () => {
   assert.throws(() => new SparseVector({3: 1}, 3), {message: 'index out of bounds'});
 });
 
+test('fromMapInvalidIndex', () => {
+  assert.throws(() => new SparseVector(new Map([[1.5, 7]]), 4), {message: 'invalid integer'});
+  assert.throws(() => new SparseVector({'1.5': 7}, 4), {message: 'invalid integer'});
+  assert.throws(() => new SparseVector({a: 7}, 4), {message: 'invalid integer'});
+});
+
+test('fromMapInvalidDimensions', () => {
+  assert.throws(() => new SparseVector({}, 1.5), {message: 'invalid integer'});
+  assert.throws(() => new SparseVector({}, NaN), {message: 'invalid integer'});
+});
+
 test('fromMapNegativeDimensions', () => {
   assert.throws(() => new SparseVector({}, -1), {message: 'negative dimensions'});
 });

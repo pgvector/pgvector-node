@@ -135,6 +135,9 @@ export class SparseVector {
    */
   #fromMap(map, dimensions) {
     this.dimensions = Number(dimensions);
+    if (!Number.isSafeInteger(this.dimensions)) {
+      throw new Error('invalid integer');
+    }
     if (this.dimensions < 0) {
       throw new Error('negative dimensions');
     }
@@ -143,6 +146,9 @@ export class SparseVector {
     entries.sort((a, b) => a[0] - b[0]);
     let prevIndex = null;
     for (const [i, v] of entries) {
+      if (!Number.isSafeInteger(i)) {
+        throw new Error('invalid integer');
+      }
       if (i < 0 || i >= this.dimensions) {
         throw new Error('index out of bounds');
       }
