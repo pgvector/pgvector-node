@@ -34,6 +34,14 @@ test('fromSqlNoSeparator', () => {
   assert.throws(() => new SparseVector('{1}/3'), {message: 'malformed sparsevec literal'});
 });
 
+test('fromSqlExtraColon', () => {
+  assert.throws(() => new SparseVector('{1:2:3}/4'), {message: 'malformed sparsevec literal'});
+});
+
+test('fromSqlExtraSlash', () => {
+  assert.throws(() => new SparseVector('{1:2}/4/5'), {message: 'malformed sparsevec literal'});
+});
+
 test('fromSqlNoIndex', () => {
   assert.throws(() => new SparseVector('{:1}/3'), {message: 'invalid integer'});
 });
