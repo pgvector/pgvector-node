@@ -88,3 +88,20 @@ test('knex example', async () => {
 
   await knex.destroy();
 });
+
+for (const type of /** @type {const} */ (['vector', 'halfvec', 'sparsevec'])) {
+  test(`knex rejects invalid ${type} dimensions`, async () => {
+    const knex = Knex({client: 'pg'});
+    try {
+      for (const options of [3.5, '3', {dimensions: 3.5}]) {
+        assert.throws(() => {
+          knex.schema.createTable('items', (table) => {
+            table[type]('embedding', options);
+          }).toSQL();
+        }, {message: 'expected integer'});
+      }
+    } finally {
+      await knex.destroy();
+    }
+  });
+}

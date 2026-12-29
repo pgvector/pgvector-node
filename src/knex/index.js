@@ -10,19 +10,23 @@ knex.SchemaBuilder.extend('enableExtension', deprecate(function (name) {
   return this.raw('CREATE EXTENSION IF NOT EXISTS ??', [name]);
 }, 'enableExtension() is deprecated. Use createExtensionIfNotExists() instead.'));
 
+/**
+ * @param {number | {dimensions?: number} | null | undefined} options
+ */
+function getDimensions(options) {
+  return options && typeof options === 'object' ? options.dimensions : options;
+}
+
 knex.TableBuilder.extend('vector', function (name, options) {
-  const dimensions = options && (Number.isInteger(options) ? options : options.dimensions);
-  return this.specificType(name, vectorType(dimensions));
+  return this.specificType(name, vectorType(getDimensions(options)));
 });
 
 knex.TableBuilder.extend('halfvec', function (name, options) {
-  const dimensions = options && (Number.isInteger(options) ? options : options.dimensions);
-  return this.specificType(name, halfvecType(dimensions));
+  return this.specificType(name, halfvecType(getDimensions(options)));
 });
 
 knex.TableBuilder.extend('sparsevec', function (name, options) {
-  const dimensions = options && (Number.isInteger(options) ? options : options.dimensions);
-  return this.specificType(name, sparsevecType(dimensions));
+  return this.specificType(name, sparsevecType(getDimensions(options)));
 });
 
 knex.QueryBuilder.extend('l2Distance', function (column, value) {
