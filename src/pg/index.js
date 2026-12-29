@@ -8,29 +8,25 @@ import { vectorFromSql, halfvecFromSql, sparsevecFromSql } from '../utils.js';
  * @param {ClientBase} client
  */
 async function registerTypes(client) {
-  const result = await client.query('SELECT typname, oid FROM pg_type WHERE typname IN ($1, $2, $3)', ['vector', 'halfvec', 'sparsevec']);
-  const rows = result.rows;
+  const result = await client.query({text: "SELECT to_regtype('vector')::oid, to_regtype('halfvec')::oid, to_regtype('sparsevec')::oid", rowMode: 'array'});
+  const [vectorOid, halfvecOid, sparsevecOid] = result.rows[0];
 
-  const vector = rows.find(/** @type {(v: any) => any} */ (v) => v.typname == 'vector');
-  const halfvec = rows.find(/** @type {(v: any) => any} */ (v) => v.typname == 'halfvec');
-  const sparsevec = rows.find(/** @type {(v: any) => any} */ (v) => v.typname == 'sparsevec');
-
-  if (!vector) {
+  if (!vectorOid) {
     throw new Error('vector type not found in the database');
   }
 
-  client.setTypeParser(vector.oid, 'text', /** @type {(value: any) => any} */ function (value) {
+  client.setTypeParser(vectorOid, 'text', /** @type {(value: any) => any} */ function (value) {
     return vectorFromSql(value);
   });
 
-  if (halfvec) {
-    client.setTypeParser(halfvec.oid, 'text', /** @type {(value: any) => any} */ function (value) {
+  if (halfvecOid) {
+    client.setTypeParser(halfvecOid, 'text', /** @type {(value: any) => any} */ function (value) {
       return halfvecFromSql(value);
     });
   }
 
-  if (sparsevec) {
-    client.setTypeParser(sparsevec.oid, 'text', /** @type {(value: any) => any} */ function (value) {
+  if (sparsevecOid) {
+    client.setTypeParser(sparsevecOid, 'text', /** @type {(value: any) => any} */ function (value) {
       return sparsevecFromSql(value);
     });
   }
