@@ -4,6 +4,22 @@ import Knex from 'knex';
 import pgvector from 'pgvector/knex';
 import { SparseVector } from 'pgvector';
 
+test('knex vector column modifiers', async () => {
+  const knex = Knex({client: 'pg'});
+  try {
+    const sql = knex.schema.createTable('items', (table) => {
+      table.vector('embedding').notNullable();
+      table.halfvec('half_embedding', 3).notNullable();
+      table.sparsevec('sparse_embedding', {dimensions: 3}).notNullable();
+    }).toString();
+    assert.match(sql, /"embedding" vector not null/);
+    assert.match(sql, /"half_embedding" halfvec\(3\) not null/);
+    assert.match(sql, /"sparse_embedding" sparsevec\(3\) not null/);
+  } finally {
+    await knex.destroy();
+  }
+});
+
 test('knex example', async () => {
   const knex = Knex({
     client: 'pg',
