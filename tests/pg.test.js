@@ -4,6 +4,22 @@ import pg from 'pg';
 import pgvector from 'pgvector/pg';
 import { SparseVector } from 'pgvector';
 
+test('registerTypes ignores a table named vector', async () => {
+  const client = new pg.Client({database: 'pgvector_node_test'});
+  await client.connect();
+  try {
+    await client.query('CREATE TEMP TABLE vector (id int)');
+    await client.query('CREATE EXTENSION IF NOT EXISTS vector');
+    await pgvector.registerTypes(client);
+
+    const { rows } = await client.query("SELECT '[1,2,3]'::public.vector AS embedding, ROW(1)::pg_temp.vector AS item");
+    assert.deepEqual(rows[0].embedding, [1, 2, 3]);
+    assert.equal(rows[0].item, '(1)');
+  } finally {
+    await client.end();
+  }
+});
+
 test('pg example', async () => {
   const client = new pg.Client({database: 'pgvector_node_test'});
   await client.connect();

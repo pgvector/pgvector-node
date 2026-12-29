@@ -8,7 +8,7 @@ import { vectorFromSql, halfvecFromSql, sparsevecFromSql } from '../utils.js';
  * @param {ClientBase} client
  */
 async function registerTypes(client) {
-  const result = await client.query('SELECT typname, oid FROM pg_type WHERE typname IN ($1, $2, $3)', ['vector', 'halfvec', 'sparsevec']);
+  const result = await client.query("SELECT typname, oid FROM pg_type WHERE typname IN ($1, $2, $3) AND typtype = 'b'", ['vector', 'halfvec', 'sparsevec']);
   const rows = result.rows;
 
   const vector = rows.find(/** @type {(v: any) => any} */ (v) => v.typname == 'vector');
