@@ -1,5 +1,6 @@
 import assert from 'node:assert';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { SparseVector } from 'pgvector';
 
 test('fromSql', () => {
@@ -102,6 +103,13 @@ test('fromMap', () => {
   assert.equal(vec.dimensions, 6);
   assert.deepEqual(vec.indices, [0, 2, 4]);
   assert.deepEqual(vec.values, [1, 2, 3]);
+});
+
+test('fromMapInAnotherRealm', () => {
+  const map = runInNewContext('new Map([[3, 2], [1, 1]])');
+  const vec = new SparseVector(map, 4);
+  assert.deepEqual(vec.toArray(), [0, 1, 0, 2]);
+  assert.equal(vec.toPostgres(), '{2:1,4:2}/4');
 });
 
 test('fromMapObject', () => {

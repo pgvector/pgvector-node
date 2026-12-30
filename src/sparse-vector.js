@@ -1,4 +1,4 @@
-import { format } from 'node:util';
+import { format, types } from 'node:util';
 
 /**
  * @param {unknown} value
@@ -151,7 +151,8 @@ export class SparseVector {
       throw new Error('negative dimensions');
     }
 
-    let entries = [...(map instanceof Map ? map.entries() : Object.entries(map)).map(v => [intStrict(v[0]), Number(v[1])])];
+    const pairs = map instanceof Map || types.isMap(map) ? map.entries() : Object.entries(map);
+    let entries = [...pairs.map(v => [intStrict(v[0]), Number(v[1])])];
     entries.sort((a, b) => a[0] - b[0]);
     let prevIndex = null;
     for (const [i, v] of entries) {
