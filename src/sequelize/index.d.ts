@@ -11,4 +11,10 @@ declare module 'sequelize' {
     const HALFVEC: VectorDataTypeConstructor;
     const SPARSEVEC: VectorDataTypeConstructor;
   }
+
+  namespace Sequelize {
+    const VECTOR: typeof DataTypes.VECTOR;
+    const HALFVEC: typeof DataTypes.HALFVEC;
+    const SPARSEVEC: typeof DataTypes.SPARSEVEC;
+  }
 }
