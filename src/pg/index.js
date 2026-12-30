@@ -32,8 +32,6 @@ async function registerTypes(client) {
   }
 }
 
-const registerType = deprecate(registerTypes, 'registerType() is deprecated. Use registerTypes() instead.');
+export { registerTypes, toSql };
 
-export { registerType, registerTypes, toSql };
-
-export default { registerType, registerTypes, toSql };
+export default { registerTypes, toSql };

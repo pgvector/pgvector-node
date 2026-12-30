@@ -1,6 +1,7 @@
 ## 0.4.0 (unreleased)
 
 - Improved validation for `SparseVector`
+- Removed deprecated functions
 
 ## 0.3.1 (2026-11-04)
 

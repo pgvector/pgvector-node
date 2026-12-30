@@ -5,11 +5,6 @@ import { deprecate } from 'node:util';
 import { fromSql, toSql } from '../index.js';
 import { vectorType, halfvecType, sparsevecType } from '../utils.js';
 
-// @ts-ignore
-knex.SchemaBuilder.extend('enableExtension', deprecate(function (name) {
-  return this.raw('CREATE EXTENSION IF NOT EXISTS ??', [name]);
-}, 'enableExtension() is deprecated. Use createExtensionIfNotExists() instead.'));
-
 knex.TableBuilder.extend('vector', function (name, options) {
   const dimensions = options && (Number.isInteger(options) ? options : options.dimensions);
   return this.specificType(name, vectorType(dimensions));
