@@ -4,9 +4,9 @@ declare module 'knex' {
   namespace Knex {
     // https://knexjs.org/guide/extending.html
     interface TableBuilder {
-      vector(name: string, options: any): Knex.TableBuilder;
-      halfvec(name: string, options: any): Knex.TableBuilder;
-      sparsevec(name: string, options: any): Knex.TableBuilder;
+      vector(name: string, options?: any): Knex.ColumnBuilder;
+      halfvec(name: string, options?: any): Knex.ColumnBuilder;
+      sparsevec(name: string, options?: any): Knex.ColumnBuilder;
     }
 
     // https://knexjs.org/guide/query-builder.html#extending-query-builder
