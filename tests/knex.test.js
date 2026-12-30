@@ -40,6 +40,11 @@ test('knex example', async () => {
   assert.deepEqual(pgvector.fromSql(items[1].embedding), [1, 1, 2]);
   assert.deepEqual(pgvector.fromSql(items[2].embedding), [2, 2, 2]);
 
+  const distances = await knex('knex_items')
+    .select(knex.l2Distance('embedding', [1, 1, 1]).wrap('', ' as distance'))
+    .orderBy('id');
+  assert.deepEqual(distances.map(v => v.distance), [0, Math.sqrt(3), 1, null]);
+
   // L2 distance - halfvec
   items = await knex('knex_items')
     .orderBy(knex.l2Distance('half_embedding', [1, 1, 1]))
