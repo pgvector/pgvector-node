@@ -23,7 +23,7 @@ function distance(op, column, value, sequelize, binary) {
   // @ts-ignore
   const quotedColumn = column instanceof Utils.Literal ? column.val : sequelize.dialect.queryGenerator.quoteIdentifier(column);
   const escapedValue = sequelize.escape(binary ? value : toSql(value));
-  return sequelize.literal(`${quotedColumn} ${op} ${escapedValue}`);
+  return sequelize.literal(`(${quotedColumn} ${op} ${escapedValue})`);
 }
 
 /**

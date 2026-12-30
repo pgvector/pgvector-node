@@ -26,27 +26,27 @@ knex.TableBuilder.extend('sparsevec', function (name, options) {
 });
 
 knex.QueryBuilder.extend('l2Distance', function (column, value) {
-  return this.client.raw('?? <-> ?', [column, toSql(value)]);
+  return this.client.raw('(?? <-> ?)', [column, toSql(value)]);
 });
 
 knex.QueryBuilder.extend('maxInnerProduct', function (column, value) {
-  return this.client.raw('?? <#> ?', [column, toSql(value)]);
+  return this.client.raw('(?? <#> ?)', [column, toSql(value)]);
 });
 
 knex.QueryBuilder.extend('cosineDistance', function (column, value) {
-  return this.client.raw('?? <=> ?', [column, toSql(value)]);
+  return this.client.raw('(?? <=> ?)', [column, toSql(value)]);
 });
 
 knex.QueryBuilder.extend('l1Distance', function (column, value) {
-  return this.client.raw('?? <+> ?', [column, toSql(value)]);
+  return this.client.raw('(?? <+> ?)', [column, toSql(value)]);
 });
 
 knex.QueryBuilder.extend('hammingDistance', function (column, value) {
-  return this.client.raw('?? <~> ?', [column, value]);
+  return this.client.raw('(?? <~> ?)', [column, value]);
 });
 
 knex.QueryBuilder.extend('jaccardDistance', function (column, value) {
-  return this.client.raw('?? <%> ?', [column, value]);
+  return this.client.raw('(?? <%> ?)', [column, value]);
 });
 
 export { fromSql, toSql };

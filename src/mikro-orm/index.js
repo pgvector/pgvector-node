@@ -13,7 +13,7 @@ export { VectorType } from './vector.js';
  * @param {boolean} [binary]
  */
 function distance(op, column, value, binary) {
-  return raw(`?? ${op} ?`, [column, binary ? value : toSql(value)]);
+  return raw(`(?? ${op} ?)`, [column, binary ? value : toSql(value)]);
 }
 
 /**
