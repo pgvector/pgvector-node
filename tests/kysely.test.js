@@ -84,6 +84,14 @@ test('kysely example', async () => {
     .execute();
   assert.deepEqual(items.map(v => v.id).slice(2), [3, 4]);
 
+  // cosine similarity
+  const scores = await db.selectFrom('kysely_items')
+    .select(sql`1 - ${cosineDistance('embedding', [1, 1, 1])}`.as('similarity'))
+    .orderBy('id')
+    .execute();
+  assert.equal(scores[0].similarity, 1);
+  assert.equal(scores[3].similarity, null);
+
   // L1 distance
   items = await db.selectFrom('kysely_items')
     .selectAll()

@@ -9,9 +9,6 @@ import './vector.js';
 
 /** @import { Sequelize } from 'sequelize' */
 
-const registerType = deprecate(/** @type {(Sequelize: any) => void} */ (Sequelize) => {}, "registerType() is deprecated. Use import 'pgvector/sequelize' instead.");
-const registerTypes = deprecate(/** @type {(Sequelize: any) => void} */ (Sequelize) => {}, "registerTypes() is deprecated. Use import 'pgvector/sequelize' instead.");
-
 /**
  * @param {string} op
  * @param {any} column
@@ -23,7 +20,7 @@ function distance(op, column, value, sequelize, binary) {
   // @ts-ignore
   const quotedColumn = column instanceof Utils.Literal ? column.val : sequelize.dialect.queryGenerator.quoteIdentifier(column);
   const escapedValue = sequelize.escape(binary ? value : toSql(value));
-  return sequelize.literal(`${quotedColumn} ${op} ${escapedValue}`);
+  return sequelize.literal(`(${quotedColumn} ${op} ${escapedValue})`);
 }
 
 /**
@@ -79,7 +76,3 @@ export function hammingDistance(column, value, sequelize) {
 export function jaccardDistance(column, value, sequelize) {
   return distance('<%>', column, value, sequelize, true);
 }
-
-export { registerType, registerTypes };
-
-export default { registerType, registerTypes };

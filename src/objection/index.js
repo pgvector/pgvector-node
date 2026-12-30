@@ -9,7 +9,7 @@ import '../knex/index.js';
  * @param {number[] | SparseVector | null} value
  */
 export function l2Distance(column, value) {
-  return raw('?? <-> ?', [column, toSql(value)]);
+  return raw('(?? <-> ?)', [column, toSql(value)]);
 }
 
 /**
@@ -17,7 +17,7 @@ export function l2Distance(column, value) {
  * @param {number[] | SparseVector | null} value
  */
 export function maxInnerProduct(column, value) {
-  return raw('?? <#> ?', [column, toSql(value)]);
+  return raw('(?? <#> ?)', [column, toSql(value)]);
 }
 
 /**
@@ -25,7 +25,7 @@ export function maxInnerProduct(column, value) {
  * @param {number[] | SparseVector | null} value
  */
 export function cosineDistance(column, value) {
-  return raw('?? <=> ?', [column, toSql(value)]);
+  return raw('(?? <=> ?)', [column, toSql(value)]);
 }
 
 /**
@@ -33,7 +33,7 @@ export function cosineDistance(column, value) {
  * @param {number[] | SparseVector | null} value
  */
 export function l1Distance(column, value) {
-  return raw('?? <+> ?', [column, toSql(value)]);
+  return raw('(?? <+> ?)', [column, toSql(value)]);
 }
 
 /**
@@ -41,7 +41,7 @@ export function l1Distance(column, value) {
  * @param {string} value
  */
 export function hammingDistance(column, value) {
-  return raw('?? <~> ?', [column, value]);
+  return raw('(?? <~> ?)', [column, value]);
 }
 
 /**
@@ -49,7 +49,7 @@ export function hammingDistance(column, value) {
  * @param {string} value
  */
 export function jaccardDistance(column, value) {
-  return raw('?? <%> ?', [column, value]);
+  return raw('(?? <%> ?)', [column, value]);
 }
 
 export { fromSql, toSql };
