@@ -128,6 +128,12 @@ test('sequelize example', async () => {
   sequelize.close();
 });
 
+test('migration types', () => {
+  assert.equal(Sequelize.VECTOR(3).toSql(), 'VECTOR(3)');
+  assert.equal(Sequelize.HALFVEC(3).toSql(), 'HALFVEC(3)');
+  assert.equal(Sequelize.SPARSEVEC(3).toSql(), 'SPARSEVEC(3)');
+});
+
 test('dimensions', () => {
   assert.equal(DataTypes.VECTOR(3).toSql(), 'VECTOR(3)');
 });
