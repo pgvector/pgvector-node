@@ -5,6 +5,9 @@ import { format } from 'node:util';
  * @returns {number}
  */
 function intStrict(value) {
+  if (typeof value !== 'number' && (typeof value !== 'string' || value.trim() === '')) {
+    throw new Error('invalid integer');
+  }
   const num = Number(value);
   if (!Number.isSafeInteger(num)) {
     throw new Error('invalid integer');

@@ -124,6 +124,16 @@ test('fromMapNonIntegerIndex', () => {
   assert.throws(() => new SparseVector({1.5: 1}, 3), {message: 'invalid integer'});
 });
 
+test('fromMapBlankIndex', () => {
+  assert.throws(() => new SparseVector({'': 7}, 3), {message: 'invalid integer'});
+  assert.throws(() => new SparseVector({'  ': 7}, 3), {message: 'invalid integer'});
+});
+
+test('fromMapNonNumericIndex', () => {
+  assert.throws(() => new SparseVector(new Map([[null, 7]]), 3), {message: 'invalid integer'});
+  assert.throws(() => new SparseVector(new Map([[false, 7]]), 3), {message: 'invalid integer'});
+});
+
 test('fromMapNegativeDimensions', () => {
   assert.throws(() => new SparseVector({}, -1), {message: 'negative dimensions'});
 });
