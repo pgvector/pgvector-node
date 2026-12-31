@@ -8,8 +8,14 @@ import { vectorFromSql, halfvecFromSql, sparsevecFromSql } from '../utils.js';
  * @param {ClientBase} client
  */
 async function registerTypes(client) {
-  const result = await client.query({text: "SELECT to_regtype('vector')::oid, to_regtype('halfvec')::oid, to_regtype('sparsevec')::oid", rowMode: 'array'});
-  const [vectorOid, halfvecOid, sparsevecOid] = result.rows[0];
+  const result = await client.query({
+    text: `SELECT to_regtype(extnamespace::regnamespace || '.vector')::oid,
+                  to_regtype(extnamespace::regnamespace || '.halfvec')::oid,
+                  to_regtype(extnamespace::regnamespace || '.sparsevec')::oid
+           FROM pg_extension WHERE extname = 'vector'`,
+    rowMode: 'array'
+  });
+  const [vectorOid, halfvecOid, sparsevecOid] = result.rows[0] ?? [];
 
   if (!vectorOid) {
     throw new Error('vector type not found in the database');
