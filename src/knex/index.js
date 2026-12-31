@@ -6,17 +6,17 @@ import { fromSql, toSql } from '../index.js';
 import { vectorType, halfvecType, sparsevecType } from '../utils.js';
 
 knex.TableBuilder.extend('vector', function (name, options) {
-  const dimensions = options && (Number.isInteger(options) ? options : options.dimensions);
+  const dimensions = options && typeof options === 'object' ? options.dimensions : options;
   return this.specificType(name, vectorType(dimensions));
 });
 
 knex.TableBuilder.extend('halfvec', function (name, options) {
-  const dimensions = options && (Number.isInteger(options) ? options : options.dimensions);
+  const dimensions = options && typeof options === 'object' ? options.dimensions : options;
   return this.specificType(name, halfvecType(dimensions));
 });
 
 knex.TableBuilder.extend('sparsevec', function (name, options) {
-  const dimensions = options && (Number.isInteger(options) ? options : options.dimensions);
+  const dimensions = options && typeof options === 'object' ? options.dimensions : options;
   return this.specificType(name, sparsevecType(dimensions));
 });
 
