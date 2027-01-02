@@ -25,9 +25,15 @@ test('fromSqlCloseBrace', () => {
 });
 
 test('toSql', () => {
-  assert.equal(pgvector.toSql([1, 2, 3]), '[1,2,3]');
-  assert.equal(pgvector.toSql(new SparseVector([1, 2, 3])), '{1:1,2:2,3:3}/3');
-  assert.equal(pgvector.toSql(null), null);
+  /** @type {string} */
+  const dense = pgvector.toSql([1, 2, 3]);
+  /** @type {string} */
+  const sparse = pgvector.toSql(new SparseVector([1, 2, 3]));
+  /** @type {null} */
+  const missing = pgvector.toSql(null);
+  assert.equal(dense, '[1,2,3]');
+  assert.equal(sparse, '{1:1,2:2,3:3}/3');
+  assert.equal(missing, null);
   // @ts-ignore
   assert.throws(() => pgvector.toSql({}), {message: 'expected array or sparse vector'});
 });
