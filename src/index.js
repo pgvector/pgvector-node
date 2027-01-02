@@ -18,6 +18,24 @@ function fromSql(value) {
 }
 
 /**
+ * @overload
+ * @param {number[] | SparseVector} value
+ * @returns {string}
+ */
+
+/**
+ * @overload
+ * @param {null} value
+ * @returns {null}
+ */
+
+/**
+ * @overload
+ * @param {number[] | SparseVector | null} value
+ * @returns {?string}
+ */
+
+/**
  * @param {number[] | SparseVector | null} value
  * @returns {?string}
  */
